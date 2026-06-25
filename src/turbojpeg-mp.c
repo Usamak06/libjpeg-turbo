@@ -97,8 +97,8 @@ DLLEXPORT int GET_NAME(tj3Compress, BITS_IN_JSAMPLE)
   if (!this->lossless && this->subsamp == TJSAMP_UNKNOWN)
     THROW("TJPARAM_SUBSAMP must be specified");
 
-  if (pitch == 0) pitch = width * tjPixelSize[pixelFormat];
-  else if (pitch < width * tjPixelSize[pixelFormat])
+  if (pitch == 0) pitch = (int)((size_t)width * tjPixelSize[pixelFormat]);
+  else if ((size_t)pitch < (size_t)width * tjPixelSize[pixelFormat])
     THROW("Invalid argument");
 
   if ((row_pointer = (_JSAMPROW *)malloc(sizeof(_JSAMPROW) * height)) == NULL)
@@ -588,8 +588,8 @@ DLLEXPORT int GET_NAME(tj3SaveImage, BITS_IN_JSAMPLE)
   (*dst->start_output) (dinfo, dst);
   (*dinfo->mem->realize_virt_arrays) ((j_common_ptr)dinfo);
 
-  if (pitch == 0) pitch = width * tjPixelSize[pixelFormat];
-  else if (pitch < width * tjPixelSize[pixelFormat])
+  if (pitch == 0) pitch = (int)((size_t)width * tjPixelSize[pixelFormat]);
+  else if ((size_t)pitch < (size_t)width * tjPixelSize[pixelFormat])
     THROW("Invalid argument");
 
   while (dinfo->output_scanline < dinfo->output_height) {
@@ -601,7 +601,7 @@ DLLEXPORT int GET_NAME(tj3SaveImage, BITS_IN_JSAMPLE)
     else
       rowptr = (_JSAMPLE *)&buffer[dinfo->output_scanline * pitch];
     memcpy(dst->_buffer[0], rowptr,
-           width * tjPixelSize[pixelFormat] * sizeof(_JSAMPLE));
+           (size_t)width * tjPixelSize[pixelFormat] * sizeof(_JSAMPLE));
     (*dst->put_pixel_rows) (dinfo, dst, 1);
     dinfo->output_scanline++;
   }
