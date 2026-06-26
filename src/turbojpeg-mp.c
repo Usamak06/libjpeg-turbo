@@ -97,8 +97,10 @@ DLLEXPORT int GET_NAME(tj3Compress, BITS_IN_JSAMPLE)
   if (!this->lossless && this->subsamp == TJSAMP_UNKNOWN)
     THROW("TJPARAM_SUBSAMP must be specified");
 
-  if (pitch == 0) pitch = width * tjPixelSize[pixelFormat];
-  else if (pitch < width * tjPixelSize[pixelFormat])
+  if (pitch == 0)
+    pitch = (int)((unsigned long long)width * tjPixelSize[pixelFormat]);
+  else if ((unsigned long long)pitch <
+           (unsigned long long)width * tjPixelSize[pixelFormat])
     THROW("Invalid argument");
 
   if ((row_pointer = (_JSAMPROW *)malloc(sizeof(_JSAMPROW) * height)) == NULL)
